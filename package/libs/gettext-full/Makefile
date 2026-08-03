@@ -119,6 +119,9 @@ HOST_CFLAGS += $(HOST_FPIC)
 define Host/Bootstrap
 	( \
 		cd $(HOST_BUILD_DIR); \
+		for dir in $$$$(find . -maxdepth 3 \( -name configure.ac -o -name configure.in \) -exec dirname {} \;); do \
+			(cd $$$$dir && $(AM_TOOL_PATHS) $(STAGING_DIR_HOST)/bin/libtoolize --copy --force) || exit 1; \
+		done && \
 		$(AM_TOOL_PATHS) \
 		$(STAGING_DIR_HOST)/bin/libtoolize --copy --force && \
 		$(AM_TOOL_PATHS) \
@@ -144,6 +147,9 @@ endef
 define Build/Bootstrap
 	( \
 		cd $(PKG_BUILD_DIR); \
+		for dir in $$$$(find . -maxdepth 3 \( -name configure.ac -o -name configure.in \) -exec dirname {} \;); do \
+			(cd $$$$dir && $(AM_TOOL_PATHS) $(STAGING_DIR_HOST)/bin/libtoolize --copy --force) || exit 1; \
+		done && \
 		$(AM_TOOL_PATHS) \
 		$(STAGING_DIR_HOST)/bin/libtoolize --copy --force && \
 		$(AM_TOOL_PATHS) \
